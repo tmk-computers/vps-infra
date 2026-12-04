@@ -214,6 +214,8 @@ elif [ -z "$DEPLOYMENT_MODE" ] && [ -t 0 ]; then
     esac
 fi
 
+PREV_COMPOSE_PROFILES=$(grep -E "^COMPOSE_PROFILES=" "$SCRIPT_DIR/.env" 2>/dev/null | cut -d'=' -f2- | tr -d '"' | tr -d "'" || true)
+
 DEPLOYMENT_MODE="${DEPLOYMENT_MODE:-all-in-one}"
 set_env_val "DEPLOYMENT_MODE" "$DEPLOYMENT_MODE"
 
@@ -229,6 +231,9 @@ case "$DEPLOYMENT_MODE" in
         COMPOSE_PROFILES="all"
         ;;
 esac
+if [ "$DEPLOYMENT_MODE" != "ci-only" ] && [[ ",${PREV_COMPOSE_PROFILES}," == *",ai-dev,"* ]]; then
+    COMPOSE_PROFILES="${COMPOSE_PROFILES},ai-dev"
+fi
 set_env_val "COMPOSE_PROFILES" "$COMPOSE_PROFILES"
 echo -e "${GREEN}✅ Active Deployment Topology: ${BOLD}${DEPLOYMENT_MODE}${NC} (Profiles: ${COMPOSE_PROFILES})"
 
