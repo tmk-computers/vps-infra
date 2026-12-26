@@ -4,7 +4,7 @@
 
 > **Project:** Unified VPS-Infra Platform  
 > **Repository:** `vps-infra`  
-> **Platform Version:** `v2.3.1`  
+> **Platform Version:** `v2.4.2`  
 > **Inspected merged-main baseline:** `b84f9d5de8da991cb603d696b94f829f5361e64a` (2026-10-21); see [source baseline](./08-quality/SOURCE_BASELINE.md).
 > **Companion Repository:** [`vps-infra-server` (application source, built for customer installations)](../../../vps-infra-server/docs/v2/INDEX.md)
 
