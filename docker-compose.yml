@@ -148,6 +148,14 @@ services:
     image: ${CI_API_IMAGE:-ghcr.io/tmk-computers/tmk-ci-api:latest}
     container_name: ci-api-prod
     restart: always
+    mem_limit: ${CI_API_MEM_LIMIT:-1g}
+    cpus: ${CI_API_CPUS:-1.0}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:5051/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     environment:
       - DATABASE_URL=Host=shared_postgres;Port=5432;Database=${POSTGRES_DB:-devops_prod};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-StrongPostgres@123}
       - PORT=5051
